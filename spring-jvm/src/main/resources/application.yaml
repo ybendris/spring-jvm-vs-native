@@ -7,9 +7,17 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD:demo}
   jpa:
     open-in-view: false
+    hibernate:
+      ddl-auto: validate
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
+        include: health,info,metrics,prometheus
+  endpoint:
+    prometheus:
+      access: unrestricted
+  metrics:
+    tags:
+      application: ${spring.application.name}
